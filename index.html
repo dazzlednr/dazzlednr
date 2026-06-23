@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>오늘 뭐 먹지?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="selector-panel" aria-labelledby="page-title">
+        <div class="brand-row">
+          <div class="plate-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Menu Picker</p>
+            <h1 id="page-title">오늘 뭐 먹지?</h1>
+          </div>
+        </div>
+
+        <form id="menuForm" class="controls">
+          <fieldset>
+            <legend>기분</legend>
+            <div class="segmented" data-group="mood">
+              <label><input type="radio" name="mood" value="comfort" checked />든든하게</label>
+              <label><input type="radio" name="mood" value="fresh" />가볍게</label>
+              <label><input type="radio" name="mood" value="fun" />새롭게</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>날씨</legend>
+            <div class="segmented" data-group="weather">
+              <label><input type="radio" name="weather" value="normal" checked />보통</label>
+              <label><input type="radio" name="weather" value="cold" />쌀쌀함</label>
+              <label><input type="radio" name="weather" value="hot" />더움</label>
+              <label><input type="radio" name="weather" value="rain" />비</label>
+            </div>
+          </fieldset>
+
+          <div class="control-grid">
+            <label class="select-field">
+              <span>식사 시간</span>
+              <select name="meal">
+                <option value="any">상관없음</option>
+                <option value="breakfast">아침</option>
+                <option value="lunch">점심</option>
+                <option value="dinner">저녁</option>
+                <option value="late">야식</option>
+              </select>
+            </label>
+
+            <label class="select-field">
+              <span>음식 종류</span>
+              <select name="cuisine">
+                <option value="any">상관없음</option>
+                <option value="korean">한식</option>
+                <option value="japanese">일식</option>
+                <option value="chinese">중식</option>
+                <option value="western">양식</option>
+                <option value="asian">아시안</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="range-field">
+            <label for="spiceRange">매운맛</label>
+            <input id="spiceRange" type="range" name="spice" min="0" max="5" value="2" />
+            <output id="spiceOutput" for="spiceRange">2</output>
+          </div>
+
+          <div class="toggle-row">
+            <label><input type="checkbox" name="quick" />30분 안에 먹기</label>
+            <label><input type="checkbox" name="solo" />혼밥하기 좋게</label>
+          </div>
+
+          <button class="primary-action" type="submit">
+            <span aria-hidden="true">↻</span>
+            추천 받기
+          </button>
+        </form>
+      </section>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="visual-strip" aria-hidden="true">
+          <div class="food-tile tile-rice"></div>
+          <div class="food-tile tile-noodle"></div>
+          <div class="food-tile tile-salad"></div>
+        </div>
+
+        <div class="result-heading">
+          <p class="eyebrow">Recommendations</p>
+          <h2>지금 어울리는 메뉴</h2>
+        </div>
+
+        <div id="results" class="result-list"></div>
+      </section>
+    </main>
+
+    <template id="resultCardTemplate">
+      <article class="menu-card">
+        <div class="card-topline">
+          <span class="rank"></span>
+          <span class="tag"></span>
+        </div>
+        <h3></h3>
+        <p class="reason"></p>
+        <dl>
+          <div>
+            <dt>예상 가격</dt>
+            <dd class="price"></dd>
+          </div>
+          <div>
+            <dt>매운맛</dt>
+            <dd class="spice"></dd>
+          </div>
+          <div>
+            <dt>추천 조합</dt>
+            <dd class="pairing"></dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
